@@ -187,7 +187,7 @@ Only the orchestrator reads `.claude/orchestrator/`. Sessions that don't orchest
      ```
      Commit, push, tell the user which PR you extended, and remove the worktree.
    - **No open PR** — `git worktree add -b orch/knowledge-<YYYY-MM-DD> "$root-wt/knowledge-<YYYY-MM-DD>" origin/<base>` (add `-2` if the name is taken), apply the edits, commit, push, and open a PR whose body (in `$root/.orchestration/knowledge-pr.md`) lists each change and its reason. Remove the worktree.
-6. The team reviews and merges it. You never merge it.
+6. The team reviews and merges it. You never merge it, unless the user handed merging over and their words cover knowledge PRs ([how](../SKILL.md#6-review)).
 
 Project knowledge never leaves the project. Plugin edits are separate and exist only in development mode (see the orchestrating skill's wrap-up).
 

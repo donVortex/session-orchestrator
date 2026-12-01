@@ -66,6 +66,8 @@ The app may refuse `start_session` on a turn it triggered itself (not one starte
 2. Tell the user in one line that T<n> is waiting for them to click Start.
 3. Ledger: `blocked` with the event `needs start click`.
 
+If the user said "all here", or asked for autonomous work without choosing, place the refused task and the later ones `self` instead, and say so in one line of your reply, not only in the ledger: `T2–T9 run here (helper agents), since the app needs your message to start worker sessions`.
+
 The app also refuses starts in a folder the user hasn't trusted yet. Trusting a folder is the user's decision; you cannot do it. Then:
 1. Tell the user, once for all refused tasks, that the app needs them to trust `<repo folder>` before workers can start, and that the briefs are ready.
 2. Ledger: `blocked` with the event `needs folder trust`. This is not a failure.

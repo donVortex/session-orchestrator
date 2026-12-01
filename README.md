@@ -73,7 +73,7 @@ Don't resume an old session across an update: its history holds the older instru
    - Before an `important` finding goes back to the worker, a fresh reviewer double-checks it, so false alarms don't cost a round. `minor` findings are listed, not sent back.
    - **PRs that change what users see** also get a UI/UX review on Sonnet: the result against your "good looks like" points and any approved mockup, empty and error states, phone width and themes, copy and basic accessibility. It doesn't reopen a look you already approved, and anything its screenshots don't show is listed as not checked.
    - After 3 rounds with a problem still open, it asks you how to proceed instead of looping.
-   - Clean PRs are batched and you're asked to merge them, grouped by risk (`low`, `normal`, `high`). For `high`-risk PRs (security, money, data deletion, migrations, CI files) it tells you which files to read yourself. **You merge; it never does.**
+   - Clean PRs are batched and you're asked to merge them, grouped by risk (`low`, `normal`, `high`). For `high`-risk PRs (security, money, data deletion, migrations, CI files) it tells you which files to read yourself. **You merge; it never does**, unless you tell it in so many words to merge for you ("merge them yourself"); "work autonomously" isn't enough.
    - After merges it runs the tests on the updated base branch, then starts the tasks that were waiting on them.
 7. **Wrap-up:** when every task is done it shows the results, what went well or badly, and a **knowledge diff**: what it learned about the project, each change with its source. Approve it and it opens a knowledge PR.
 
@@ -104,7 +104,7 @@ The plugin is made for projects that already have code, a team and their own hab
 
 **What it never touches:**
 - your checkout and current branch: all work happens in separate worktrees, so you can keep working while it runs;
-- `main` (or your base branch): it never pushes there and never merges; you merge the PRs;
+- `main` (or your base branch): it never pushes there and never merges unless you hand merging over; you merge the PRs;
 - your `CLAUDE.md`: it follows it, ranks it above its own knowledge, and never copies it;
 - your existing knowledge layout: if `.claude/orchestrator/` already exists, it's used as it is, and plugin updates never rewrite it.
 
