@@ -56,7 +56,7 @@ assert_contains "$readme" "claude plugin install session-orchestrator@session-or
 assert_contains "$readme" "claude plugin update session-orchestrator@session-orchestrator" "README: manual update"
 assert_contains "$readme" "claude plugin uninstall session-orchestrator@session-orchestrator" "README: uninstall"
 assert_contains "$readme" "### Your first run in a project" "README: first-run walkthrough"
-assert_contains "$readme" "**You merge; it never does.**" "README: user merges"
+assert_contains "$readme" "**You merge; it never does**, unless you tell it" "README: user merges"
 assert_contains "$readme" "### Every run after that" "README: later runs"
 assert_contains "$readme" "continue the orchestration" "README: how to resume"
 contrib=$(cat CONTRIBUTING.md 2>/dev/null)
