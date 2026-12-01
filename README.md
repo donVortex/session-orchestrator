@@ -11,7 +11,7 @@ A Claude Code plugin that turns the session you talk to into an **orchestrator**
 **You need:**
 - Claude Code: the desktop app (Code tab) or the `claude` CLI;
 - `git`, and the GitHub CLI `gh`, logged in (`gh auth login`);
-- a project with a GitHub remote (every task becomes a pull request);
+- a project with a GitHub remote (every task gets its own branch);
 - for the CLI backend only: `claude` on your PATH.
 
 **1. Add the marketplace and install the plugin** (in a terminal):
@@ -60,7 +60,7 @@ Don't resume an old session across an update: its history holds the older instru
    /session-orchestrator:orchestrate add a refund flow
    ```
    Or without a goal (`/session-orchestrator:orchestrate`) to let it learn the project first.
-3. **Project setup (first run only):** scouts read the repo, then it asks you up to 5 questions about the domain, one at a time, and shows you the drafted knowledge. Nothing is written until you approve; then it opens a knowledge PR for you to merge.
+3. **Project setup (first run only):** scouts read the repo, then it asks you up to 5 questions about the domain, one at a time, and shows you the drafted knowledge. Nothing is written until you approve; then it pushes them to your base branch (with PRs: it opens a knowledge PR for you to merge).
 4. **Approve the plan:** it shows the tasks as a table (what each does, which files it owns, its model tier, where it runs). Approve it or ask for changes. Nothing starts before you approve.
    - **Show what good looks like (optional):** for a goal with a visible result (a screen, a report, copy, an API's shapes), it offers to take 1–3 examples, or examples of what you don't want: pasted, linked, a screenshot or a file. It shows what it took from them (e.g. "one table, no popups, totals visible") for you to correct, and workers and reviews get those properties, never the example or its data.
 5. **Work runs:**
@@ -68,15 +68,16 @@ Don't resume an old session across an update: its history holds the older instru
    - **CLI:** workers run headless in their own git worktrees ([permissions](#cli-workers-and-permissions)).
    - The orchestrator does small or critical tasks itself. Before the first one it asks you once to run `/add-dir <repo>-wt`, so its worktrees don't prompt for every edit.
    - Workers that get stuck ask the orchestrator; it asks you only what it can't answer.
-6. **Reviews and merging:** each task ends in one pull request. The orchestrator reviews it (diff, tests, CI).
-   - **Task PRs are opened as drafts** and marked ready only when the orchestrator's review passes, so your CI runs once per reviewed PR, not on every push. Until then it runs the tests itself. GitHub Actions also runs on drafts by default: when your workflows do, the plan offers a small change to them (skip drafts, cancel outdated runs). Say "CI fix" and it becomes a `high`-risk task you merge; decline and it never asks again. It never touches deploy or release workflows.
+6. **Reviews and merging:** each task ends in one branch. The orchestrator reviews it (diff, tests, CI).
+   - **No PRs by default.** Workers push their branch once when done and once per fix round. When you say "merge", the orchestrator merges the reviewed branches onto your fresh base branch (one merge commit per task, so each can be reverted), runs the full test suite on all of them together and pushes once, so CI runs once per merge. For `high`-risk tasks it gives you a GitHub compare link to read. Say "PRs" (or put `Delivery: prs` in calibration) to get a pull request per task instead; designer mode and base branches that require PRs or status checks always use PRs.
+   - **With PRs, task PRs are opened as drafts** and marked ready only when the orchestrator's review passes, so your CI runs once per reviewed PR, not on every push. Until then it runs the tests itself. GitHub Actions also runs on drafts by default: when your workflows do, the plan offers a small change to them (skip drafts, cancel outdated runs). Say "CI fix" and it becomes a `high`-risk task you merge; decline and it never asks again. It never touches deploy or release workflows.
    - Each finding is `critical`, `important` or `minor`, with the file and line. A finding that was already on the base branch is tagged `pre-existing` and never becomes the worker's job.
    - Before an `important` finding goes back to the worker, a fresh reviewer double-checks it, so false alarms don't cost a round. `minor` findings are listed, not sent back.
    - **PRs that change what users see** also get a UI/UX review on Sonnet: the result against your "good looks like" points and any approved mockup, empty and error states, phone width and themes, copy and basic accessibility. It doesn't reopen a look you already approved, and anything its screenshots don't show is listed as not checked.
    - After 3 rounds with a problem still open, it asks you how to proceed instead of looping.
-   - Clean PRs are batched and you're asked to merge them, grouped by risk (`low`, `normal`, `high`). For `high`-risk PRs (security, money, data deletion, migrations, CI files) it tells you which files to read yourself. **You merge; it never does**, unless you tell it in so many words to merge for you ("merge them yourself"); "work autonomously" isn't enough.
+   - Reviewed tasks are batched and you're asked to merge them, grouped by risk (`low`, `normal`, `high`). For `high`-risk tasks (security, money, data deletion, migrations, CI files) it tells you which files to read yourself. **You decide every merge:** with branches you say "merge" and it merges that batch; with PRs you merge them. It never merges on its own, unless you tell it in so many words to merge for you ("merge them yourself"); "work autonomously" isn't enough.
    - After merges it runs the tests on the updated base branch, then starts the tasks that were waiting on them.
-7. **Wrap-up:** when every task is done it shows the results, what went well or badly, and a **knowledge diff**: what it learned about the project, each change with its source. Approve it and it opens a knowledge PR.
+7. **Wrap-up:** when every task is done it shows the results, what went well or badly, and a **knowledge diff**: what it learned about the project, each change with its source. Approve it and it pushes it to your base branch (with PRs: a knowledge PR).
 
 ### Every run after that
 
@@ -91,13 +92,13 @@ Don't resume an old session across an update: its history holds the older instru
 The plugin is made for projects that already have code, a team and their own habits. Start exactly as in [Your first run in a project](#your-first-run-in-a-project); the first run reads the repo and asks you about it before any feature work.
 
 **What it needs from your project:**
-- a GitHub remote and `gh` logged in: every task becomes a pull request;
+- a GitHub remote and `gh` logged in: every task gets a branch (or a pull request, if you choose PRs);
 - test, lint and build commands it can run. It asks if it can't find them. For CLI workers, also allow them in the project's `.claude/settings.json` ([how](#cli-workers-and-permissions)).
 
-**What it adds to your repo:** all of it through pull requests you review and merge.
-- `.claude/orchestrator/`: the project knowledge (rules, codebase map, review checklist, calibration), via a knowledge PR;
+**What it adds to your repo:** all of it after your approval: merges you ask for, or pull requests you merge.
+- `.claude/orchestrator/`: the project knowledge (rules, codebase map, review checklist, calibration), after you approve it;
 - optionally `.claude/skills/project-rules/`, a small skill that points every session to those rules; you can decline it;
-- one `orch/T<n>` branch and one PR per task.
+- one `orch/T<n>` branch per task (deleted once merged), and with PRs one PR per task.
 
 **What stays out of git:**
 - `.orchestration/`, the working files of a run (plan, briefs, reports). It's kept out through your local `.git/info/exclude`, so your `.gitignore` isn't touched;
@@ -105,7 +106,7 @@ The plugin is made for projects that already have code, a team and their own hab
 
 **What it never touches:**
 - your checkout and current branch: all work happens in separate worktrees, so you can keep working while it runs;
-- `main` (or your base branch): it never pushes there and never merges unless you hand merging over; you merge the PRs;
+- `main` (or your base branch): it pushes there only the merges you asked for ("merge") and the knowledge you approved, never with force; with PRs it never pushes there and you merge them;
 - your `CLAUDE.md`: it follows it, ranks it above its own knowledge, and never copies it;
 - your existing knowledge layout: if `.claude/orchestrator/` already exists, it's used as it is, and plugin updates never rewrite it.
 
@@ -114,7 +115,7 @@ Your other skills and plugins keep working alongside it ([how](#alongside-other-
 **Working in a team:**
 - The knowledge is committed to the repo, so everyone with the plugin gets the same rules and checklist.
 - Teammates without the plugin still get the rules through the project-rules skill, if you added it.
-- Knowledge changes arrive as normal PRs, so the team reviews them like code.
+- Knowledge changes go in only after you approve them (with PRs, as normal PRs the team reviews like code).
 
 **Removing it:**
 - **Keep the knowledge, stop the takeover:** to keep a project manual (no orchestrator unless you run the command), add this to its `.claude/settings.json`:
@@ -145,7 +146,7 @@ Your other skills and plugins keep working alongside it ([how](#alongside-other-
 - **During a run:** say "lite" or "full" at any time. Tasks that haven't started switch; workers already running finish on their current model.
 - **Back to full:** say "full", for one run or mid-run. The plan always shows the mode and where it came from: `Mode: lite (from project knowledge) — say "full" to switch`.
 
-**Lite never cuts the safety net.** Work that touches security, authentication, money, deleting data or migrations keeps its normal model and the specialist review. A subtask that fails can still move up to opus once. Tests, one PR per task, your plan approval, your merges and the wrap-up learning all stay.
+**Lite never cuts the safety net.** Work that touches security, authentication, money, deleting data or migrations keeps its normal model and the specialist review. A subtask that fails can still move up to opus once. Tests, one branch per task, your plan approval, your merges and the wrap-up learning all stay.
 
 **Tip:** the orchestrator session can't change its own model, so for lite runs start that session on sonnet. If it runs on opus, the plan reminds you once.
 
@@ -243,7 +244,7 @@ Besides the domain, each project's orchestrator learns **how work goes best ther
 
 The orchestrator runs alongside whatever other skills and plugins you use, without either getting in the other's way or doing the same work twice. It judges every skill by **what it would do**, not by its name ([the contract](skills/orchestrating/references/coexistence.md)):
 
-- **The orchestrator owns how work is organised**: the plan and your approval, branches, worktrees, one PR per task, reviews, and project knowledge. You merge. Another planner's ideas feed the breakdown but never replace it, and no skill merges, creates its own worktree, or writes plan files into a PR.
+- **The orchestrator owns how work is organised**: the plan and your approval, branches, worktrees, one branch per task, reviews, and project knowledge. You decide every merge. Another planner's ideas feed the breakdown but never replace it, and no skill merges, creates its own worktree, or writes plan files into a PR.
 - **Everything inside a task is open to other skills**: test-driven development, framework and domain skills (Stripe, Cloudflare, design), debugging.
 - **When a workflow skill overlaps,** the plan says so in one line (`Other workflow skills: …`), and you can override it in the same reply.
 - **Briefs name the skills that fit each task,** so workers don't each go looking for them.
@@ -286,8 +287,8 @@ On Windows, workers use Git Bash for shell commands (the PowerShell tool is turn
 
 **Files it writes:**
 - `.orchestration/` in your repo (plan, briefs, reports), kept out of git through `.git/info/exclude`;
-- worktrees for tasks, and `orch/T<n>` branches with their pull requests;
-- `.claude/orchestrator/` and the optional project-rules skill, only through pull requests you approve and merge.
+- worktrees for tasks, `orch/T<n>` branches, and pull requests when you use PRs;
+- `.claude/orchestrator/` and the optional project-rules skill, only after you approve them.
 
 **Network.** Your own `git` and `gh` talking to GitHub, Claude Code's own model calls, and, for the expert view, up to 5 web requests per view (searches and fetches of public sources such as guidelines, standards and papers), found with general search terms only: never your code, your data or your product's name. No telemetry: nothing is sent to the plugin's author or anyone else.
 

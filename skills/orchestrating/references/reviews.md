@@ -89,6 +89,7 @@ Every task has a risk tag, and the change sets it, not the author:
 Each PR is tested on its own; after merges, check that they work together, which is what a merge queue would do.
 
 - **When:** after the user merges PRs, before starting the tasks they unblock, and once more at wrap-up.
+- In branch mode the merge itself is this check ([merging a batch](delivery.md#merging-a-batch)): run it again only at wrap-up.
 - **How:** if the base branch has CI, read its latest run for the merge commit (`gh run list --branch <base> --limit 1 --json headSha,status,conclusion`). Otherwise fetch the base and run the test, lint and build commands in a temporary detached worktree, exactly as in the review step, then remove it.
 - **Green:** log `[event] base check: green @ <sha>`, and start the unblocked tasks.
 - **Red:** log `[failed] base red after merging T<n>, T<m>`. Start nothing that depends on it. Find which change broke it, fix it as a `self` task (its risk set by its own diff), and tell the user; ask them only when the cause isn't clear.

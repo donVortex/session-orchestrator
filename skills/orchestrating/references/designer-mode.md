@@ -60,6 +60,8 @@ On top of the usual approval message ([SKILL.md](../SKILL.md#3-approval-gate)):
 
 ## Briefs and PRs
 
+Designer mode always delivers through PRs, whatever the project's default: the engineers approve on GitHub ([delivery](delivery.md#which-one)).
+
 Add to the Acceptance of each brief:
 - **Owner task:** the PR body is written for its code owner: what changed, why the screen needs it, the agreed shape, the risk and how to revert. The diff stays inside the guarded area.
 - **Designer-side task:** the PR body starts with a **What users will see** section: the change in plain words, with screenshots or a preview link when the worker can make them, otherwise the steps to see it. A worker that can't make screenshots says so in its report; that's not a failure.
