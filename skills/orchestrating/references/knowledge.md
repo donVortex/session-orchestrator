@@ -141,6 +141,7 @@ GitHub's `head:` search can match more loosely than the prefix; the `--jq` filte
    git worktree add -b orch/knowledge-bootstrap "$root-wt/knowledge-bootstrap" origin/<base>
    ```
    Write the approved content into `.claude/orchestrator/` there, commit, push, and open the PR with its body in `$root/.orchestration/knowledge-pr.md` (`gh pr create --body-file`). Remove the worktree afterwards. If the branch name is taken (an earlier bootstrap PR was closed), use `orch/knowledge-bootstrap-<YYYY-MM-DD>`.
+   In branch mode, approving the drafts puts them on the base branch: ask with `approve to put them on <base>`, then write them in a detached worktree from `origin/<base>`, commit, and `git push origin HEAD:<base>` (a plain push; if the base moved, fetch, rebase that one commit and push again). No branch and no PR, so step 6 doesn't wait ([delivery](delivery.md)).
 6. **Continue.** Feature work waits until that PR is merged, unless the user says to use the approved draft now. Then work from the draft, mention the open PR in every brief's Project rules field, and quote the checklist items into briefs.
 
 `$root` is the main checkout, resolved as in [ledger.md](ledger.md#setup-once-per-repo).
@@ -187,7 +188,8 @@ Only the orchestrator reads `.claude/orchestrator/`. Sessions that don't orchest
      ```
      Commit, push, tell the user which PR you extended, and remove the worktree.
    - **No open PR** — `git worktree add -b orch/knowledge-<YYYY-MM-DD> "$root-wt/knowledge-<YYYY-MM-DD>" origin/<base>` (add `-2` if the name is taken), apply the edits, commit, push, and open a PR whose body (in `$root/.orchestration/knowledge-pr.md`) lists each change and its reason. Remove the worktree.
-6. The team reviews and merges it. You never merge it, unless the user handed merging over and their words cover knowledge PRs ([how](../SKILL.md#6-review)).
+   - **Branch mode, no open PR** — apply the approved edits in a detached worktree from `origin/<base>`, commit and push to `<base>` as in the bootstrap: approving the diff is the word for that push. Ask with `approve to put it on <base>`.
+6. The team reviews and merges it (PR mode). You never merge it, unless the user handed merging over and their words cover knowledge PRs ([how](../SKILL.md#6-review)).
 
 Project knowledge never leaves the project. Plugin edits are separate and exist only in development mode (see the orchestrating skill's wrap-up).
 

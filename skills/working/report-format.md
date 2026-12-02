@@ -6,6 +6,7 @@ Every worker ends with exactly one report, written to the path in its brief (`<m
 # T<n> report
 Status: done | blocked | failed
 PR: <url, or "none">
+Branch: <branch> @ <sha>
 
 ## Result
 - Changed: <files and what changed, one line each>

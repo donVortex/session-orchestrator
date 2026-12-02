@@ -55,7 +55,7 @@ A task's branch is `orch/T<n>`. If that name is already taken (locally or on `or
 
 ```markdown
 # Orchestration: <goal>
-Started: <date> · Backend: desktop|cli · Base branch: <branch> · Mode: full|lite · Audience: engineering|designer · Status: planning|running|wrap-up|done
+Started: <date> · Backend: desktop|cli · Base branch: <branch> · Mode: full|lite · Delivery: branches|prs · Audience: engineering|designer · Status: planning|running|wrap-up|done
 
 | id | task | owns (files/globs) | depends | tier | risk | placement | session/run | branch | PR | status |
 |----|------|--------------------|---------|------|------|-----------|-------------|--------|----|--------|
@@ -114,6 +114,7 @@ The plugin may be updated while a run is in progress, and a new session then res
 
 - **no `risk` column:** add one and tag every task right away, each by its own change: from its PR's diff if it has one, otherwise from its owned files ([risk tags](reviews.md#risk-tags)). There is no default here: authentication, security, money, deleting data, migrations and CI files are `high`.
 - **no `Mode:` in the header:** the run is `full`, unless the user asked for lite. Add `Mode: full` to the header.
+- **no `Delivery:` in the header:** the run delivers through PRs, as it started. Add `Delivery: prs` to the header.
 - **older event lines** without kind tags: the counts at wrap-up are partial ([workflow learning](workflow-learning.md#counts-table)).
 - **briefs already sent** keep their older fields; workers on the new version fill in the defaults themselves.
 

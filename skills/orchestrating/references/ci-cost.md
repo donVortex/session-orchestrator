@@ -17,6 +17,8 @@ Drafts save nothing while the project's CI also runs on draft PRs, which GitHub 
 - runs on `pull_request` and none of its jobs skip drafts (`github.event.pull_request.draft == false`), or
 - runs on `push` to every branch (no `branches` filter), so every worker push runs it too.
 
+In branch mode only the second applies ([branch mode](#branch-mode)).
+
 **Skip the offer** when no workflow needs it; when this or an archived ledger records `[event] ci drafts: declined`; or when the project's CI is another service (say in one line of the plan message that its CI also runs on drafts, and leave it).
 
 **Offer** in one line under the plan: `CI cost: <workflow files> run on every push to a task PR — say "CI fix" to add a task that runs it once per reviewed PR`.
@@ -42,3 +44,7 @@ A job that already has an `if:` gets the condition joined with `&&`. Skipped job
 **On no**, log `[event] ci drafts: declined` and never offer again. Once the task merges, nothing needs recording: the workflow itself shows the skip, so the check finds nothing next time.
 
 You never edit a workflow file without that task: not in another task, not as a side fix, and never without the user's "CI fix".
+
+## Branch mode
+
+Task branches open no PR ([delivery](delivery.md)), so drafts and `gh pr ready` don't apply, and CI runs on the base branch once per merge. A workflow needs the change only when it runs on `push` to every branch: each worker push runs it. The change is `push: branches: [<base>]` and the `concurrency` block above; leave `pull_request` and the jobs as they are. The offer line, the "CI fix" task, the decline and the rule against editing workflows otherwise are the same.

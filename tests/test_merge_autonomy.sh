@@ -16,7 +16,7 @@ assert_contains "$orch" '"Work autonomously", "until done" or "don'"'"'t wait fo
 assert_contains "$orch" '`[event] user handed over merging: "<their words>"`' "merge: hand-over logged with their words"
 assert_contains "$orch" "only after your review passes and its checks are green" "merge: only reviewed, green PRs"
 assert_contains "$know" "unless the user handed merging over" "knowledge PRs: same rule"
-assert_contains "$readme" "**You merge; it never does**, unless you tell it" "README: user merges"
+assert_contains "$readme" "It never merges on its own, unless you tell it" "README: user merges"
 assert_contains "$readme" '"work autonomously" isn'"'"'t enough' "README: autonomy doesn't hand over merging"
 
 # Starts on the user's own turns

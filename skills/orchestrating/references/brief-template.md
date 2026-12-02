@@ -20,6 +20,7 @@ Canonical brief: `<$root>/.orchestration/briefs/T<n>.md`. The app may deliver `@
 - Commands: test `<cmd>`, lint `<cmd>`, build `<cmd>`
 - Base branch: `<branch>` (already contains: <merged dependency PRs, or "nothing extra">)
 - PR branch: `orch/T<n>` (or `orch/T<n>-<slug>` if that name was taken; see ledger.md). Your worktree folder and local branch may have other names (the app picks them, and may reuse an old folder); this PR branch is the one that counts.
+- Delivery: branch | pr — branch: push the branch and open no PR ([delivery](delivery.md))
 - Tier: <fast|standard|deep> — session <model> / <effort>
 - Risk: low | normal | high — <why, in a few words> ([risk tags](reviews.md#risk-tags)); goes into the PR body with How to revert
 - Mode: full | lite — lite: no `deep` subtasks except guarded work (security, authentication, money, deleting data, migrations); one combined review per delegated piece ([lite mode](model-tiers.md#lite-mode))
@@ -31,7 +32,7 @@ Canonical brief: `<$root>/.orchestration/briefs/T<n>.md`. The app may deliver `@
 - Context: <what earlier tasks produced that this one uses: signatures, table columns, endpoints, with file paths>
 - Lessons from earlier tasks: <retro points that apply here, or "none">
 
-Report in the format of the working skill's report-format.md, then send: `T<n> done, PR <url>, report at <path>`.
+Report in the format of the working skill's report-format.md, then send: `T<n> done, PR <url>, report at <path>` (branch delivery: `T<n> done, branch orch/T<n> @ <sha>, report at <path>`).
 ```
 
 ## Check before sending
