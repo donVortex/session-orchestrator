@@ -11,7 +11,7 @@ script=$(cat scripts/cli-worker.sh 2>/dev/null)
 
 assert_contains "$t" "### Re-tier" "tiers: re-tier section"
 assert_contains "$t" "Keep the same worker session" "tiers: re-tier keeps the session"
-assert_contains "$t" '`set_session_model` with the full model id' "tiers: desktop switches the model"
+assert_contains "$t" '`set_session_model` with the [full model id]' "tiers: desktop switches the model"
 assert_contains "$t" "resume\`'s effort and model arguments" "tiers: CLI switches the model on resume"
 assert_contains "$t" "[escalate] T<n> model <model>/<effort> → <model>/<effort> (you chose re-tier)" "tiers: re-tier logged with effort"
 assert_contains "$t" "The re-tiered round gets one try" "tiers: no loop after a re-tier"

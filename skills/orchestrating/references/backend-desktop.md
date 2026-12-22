@@ -14,7 +14,7 @@ Use it when `mcp__ccd_session__start_session` can be loaded (ToolSearch `select:
    - `context: "fresh"`, `use_worktree: true`
    - `source_branch`: `orch/base-<base>`, a local helper branch you point at GitHub's latest base right before each start: `git fetch origin <base> && git branch -f orch/base-<base> origin/<base>`. The app can only cut worktrees from a local branch, and the user's own `<base>` may be behind; the helper branch never touches their checkout.
    - `branch_name`: `orch-T<n>` (the app adds its own prefix and suffix)
-   - `model` and `effort`: the task tier's **worker session** values from [model-tiers.md](model-tiers.md), set here so they apply to the worker's first turn (setting them after the start only applies from the next turn). `model` takes a full model id, not an alias: use the current id of that family (e.g. `claude-sonnet-5-5` for `sonnet`).
+   - `model` and `effort`: the task tier's **worker session** values from [model-tiers.md](model-tiers.md), set here so they apply to the worker's first turn (setting them after the start only applies from the next turn). `model` takes a full model id, not an alias ([model ids](#model-ids)).
    - `title`: `⏳ T<n> · <short task>` (see [Status in the title](#status-in-the-title))
    - `prompt`: the brief
    - `background` (required, 80+ characters): the orchestration goal in one sentence, how this task fits (what it depends on, what depends on it), and "You are a session-orchestrator worker; the brief is your contract."
@@ -32,6 +32,13 @@ Start independent ready tasks in the same turn, up to `max_parallel_workers`.
 - Review fixes go back with `SendMessage` to the same worker.
 - Liveness: `list_sessions {"linked": true}` or `get_session`. A worker that ended its turn without a report, or errored, counts as a failure round, unless the error was a transient API error (a 403 challenge, 429, 5xx, overloaded): that's `[env]`, resumed once ([failures](../SKILL.md#failures)).
 - Never poll or sleep; wait for the app's wake-up.
+
+## Model ids
+
+The tiers name families (`sonnet`, `opus`); the app wants the full id of a version. Before the first start or re-tier that needs a family, run `bash <plugin>/scripts/model-id.sh <family>` (`<plugin>` is three levels up from this folder): it asks Claude Code which version the alias means today and prints the id. Reuse that id for the rest of the session. Take ids only from there, never write one from memory or from an older ledger or brief: new versions come out after your training.
+
+- **The script prints nothing:** use the newest id of that family that `get_session` shows for this session or a recent one, and tell the user which id you used. If there is none, ask the user.
+- **The app doesn't offer the id:** its error lists the ids it does; use the newest of that family.
 
 ## Status in the title
 
