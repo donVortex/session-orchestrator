@@ -72,6 +72,7 @@ Don't resume an old session across an update: its history holds the older instru
    - **No PRs by default.** Workers push their branch once when done and once per fix round. When you say "merge", the orchestrator merges the reviewed branches onto your fresh base branch (one merge commit per task, so each can be reverted), runs the full test suite on all of them together and pushes once, so CI runs once per merge. For `high`-risk tasks it gives you a GitHub compare link to read. Say "PRs" (or put `Delivery: prs` in calibration) to get a pull request per task instead; designer mode and base branches that require PRs or status checks always use PRs.
    - **With PRs, task PRs are opened as drafts** and marked ready only when the orchestrator's review passes, so your CI runs once per reviewed PR, not on every push. Until then it runs the tests itself. GitHub Actions also runs on drafts by default: when your workflows do, the plan offers a small change to them (skip drafts, cancel outdated runs). Say "CI fix" and it becomes a `high`-risk task you merge; decline and it never asks again. It never touches deploy or release workflows.
    - Each finding is `critical`, `important` or `minor`, with the file and line. A finding that was already on the base branch is tagged `pre-existing` and never becomes the worker's job.
+   - Workers also **use what they built** before they finish (open the screen, call the endpoint, try a case that should fail) and report what they saw. Reviews flag any existing test that was loosened to get a pass.
    - Before an `important` finding goes back to the worker, a fresh reviewer double-checks it, so false alarms don't cost a round. `minor` findings are listed, not sent back.
    - **PRs that change what users see** also get a UI/UX review on Sonnet: the result against your "good looks like" points and any approved mockup, empty and error states, phone width and themes, copy and basic accessibility. It doesn't reopen a look you already approved, and anything its screenshots don't show is listed as not checked.
    - After 3 rounds with a problem still open, it asks you how to proceed instead of looping.
@@ -277,7 +278,7 @@ On Windows, workers use Git Bash for shell commands (the PowerShell tool is turn
 - `hooks/plugin-mode.sh` (every start): only when the plugin runs from its development checkout. It prints the development-mode note in the plugin's own project, and a report-only note in any other project, where wrap-ups only report plugin lessons and never edit the plugin. Installs from GitHub print nothing.
 
 **Commands it runs** (Claude runs them through its normal tools, with your usual permission prompts):
-- `git`: fetch, worktrees, branches, commits, and pushes to `orch/*` branches. Never a force push, never to your base branch;
+- `git`: fetch, worktrees, branches, commits, pushes to `orch/*` branches, and pushes to your base branch only for merges and knowledge you approved. Never a force push;
 - `gh`: create, view and check pull requests, and list knowledge PRs;
 - your project's test, lint and build commands;
 - Desktop backend: `scripts/model-id.sh`, which asks Claude Code for a model's current id with one tiny `claude -p` call (no tools, no project content).
@@ -286,7 +287,7 @@ On Windows, workers use Git Bash for shell commands (the PowerShell tool is turn
 **Sessions and permissions:**
 - Desktop app: it starts worker sessions and sets each one's model and effort. The app asks you to trust the project folder; the plugin can't do that for you.
 - CLI workers run with `--permission-mode acceptEdits` and the rules in [`settings/worker-allowlist.json`](settings/worker-allowlist.json), passed only to those worker processes ([details](#cli-workers-and-permissions)).
-- It never changes your permission settings and never uses a bypass mode. When a step needs access (`/add-dir`, folder trust), it asks you to grant it.
+- It never changes your permission settings and never uses a bypass mode. When a step needs access (`/add-dir`, folder trust), it asks you to grant it. If nothing in the project blocks force pushes and hard resets, the plan offers a short block of deny rules once; you add it yourself.
 
 **Files it writes:**
 - `.orchestration/` in your repo (plan, briefs, reports), kept out of git through `.git/info/exclude`;

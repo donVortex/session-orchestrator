@@ -11,6 +11,8 @@ Branch: <branch> @ <sha>
 ## Result
 - Changed: <files and what changed, one line each>
 - Verified by: <command> → <real outcome>   (one line per command: tests, lint, build)
+- Used it: <what you ran and did, the case that should fail, and what you saw; or "not run: <why>"; or "n/a" when nothing that runs changed>
+- Existing tests changed: <test file: what changed and which part of the brief asks for it; "none" if none>
 - Risks / follow-ups: <anything the reviewer should look at, plus the `minor` and `pre-existing` review findings; "none" if none>
 - Review findings: fixed <n> · refuted <n> · answered <n> · pre-existing <n> · minor <n>   (the `critical` and `important` findings of all your reviews, by what happened to them; [reviews.md](../orchestrating/references/reviews.md#finding-outcomes))
 - Work: native · subagents: <list or none> · review: <model> ×<n>, <k> round(s) · context at report: <p>% | n/a · compacted: yes | no
