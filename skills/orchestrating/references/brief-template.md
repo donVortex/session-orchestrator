@@ -17,7 +17,7 @@ Canonical brief: `<$root>/.orchestration/briefs/T<n>.md`. The app may deliver `@
 - Skills: <skill> (<subtask / why>) · review: <review skill or none> — only skills from the skills look or the project's `Skill:` entries; the review skill only from a `Skill:` entry or the user (default `none`)
 - Owned files: <files/globs, including their test files>
 - Off-limits: every other file (name tempting neighbours explicitly, e.g. `src/db/schema.ts`)
-- Commands: test `<cmd>`, lint `<cmd>`, build `<cmd>`
+- Commands: test `<cmd>`, lint `<cmd>`, build `<cmd>`, run `<how to start it, with seed data and address>` (from the map's Running it, the README or the package scripts; "none" when nothing runs)
 - Base branch: `<branch>` (already contains: <merged dependency PRs, or "nothing extra">)
 - PR branch: `orch/T<n>` (or `orch/T<n>-<slug>` if that name was taken; see ledger.md). Your worktree folder and local branch may have other names (the app picks them, and may reuse an old folder); this PR branch is the one that counts.
 - Delivery: branch | pr — branch: push the branch and open no PR ([delivery](delivery.md))

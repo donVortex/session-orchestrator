@@ -42,7 +42,7 @@ Before writing or dispatching anything, post the plan:
 
 ## 3. Do the work
 
-**Pieces marked `me`:** one at a time, test-first: the new test runs and fails for the right reason before any implementation exists, then minimal code, then the test passes. After each piece, the full suite runs and the piece is committed. Not green → fix before the next piece. A piece whose `Worker plan:` hint says `per-piece reviews` gets the per-piece reviews below even though you wrote it.
+**Pieces marked `me`:** one at a time, test-first: the new test runs and fails for the right reason before any implementation exists, then minimal code, then the test passes. After each piece, the full suite runs and the piece is committed. Not green → fix before the next piece. When an existing test fails, fix the code; never loosen it to get a pass. Change the test only when the brief asks for the behaviour it checks to change, and name it in the report. A piece whose `Worker plan:` hint says `per-piece reviews` gets the per-piece reviews below even though you wrote it.
 
 **Delegated pieces** run as batches, and keep per-piece reviews, so delegating never lowers the bar:
 1. **Implement** — send all of a batch's Agent calls **in one message**; that is what runs them in parallel, up to `max_parallel_implementers_per_session`. Every call passes `model` from the table above. Its prompt: the piece's goal, its files (and that nothing else may change), the test command scoped to its own test files (e.g. `node --test <file>`), the skills the brief names for this piece (to load with the Skill tool), "do not commit". Only the gate runs the full suite: parallel siblings' half-written tests would fail it.
@@ -67,6 +67,8 @@ A subagent that fails or returns weak work: if it had no runnable check (a scope
 ## 6. Verify
 
 Run the full test, lint and build commands and read the output. If your worktree's dependencies are linked from the main checkout (a `node_modules` junction or symlink), never run an install there, including a command that would install a missing tool: it writes into the main checkout. Report it as a `[tooling]` point instead. You may only claim done with that output in hand (and a verification skill's checks, if one is installed). Check `git diff --name-only <base>...HEAD` lists only owned files.
+
+**Use the change** the way its user will, when it changes something that runs (a screen, an endpoint, a command, a job): tests can pass while the feature is broken. Start the project with the brief's run command, or the project's own `verify` skill if it has one, go through what the task changed plus one case that should fail, and report what you saw. Use local or test data only, never production. Stop what you started. If you can't run it here, write why; don't claim it. How to start or seed the project, when you had to work it out, is a `[domain]` retro point.
 
 ## 7. Open the PR
 

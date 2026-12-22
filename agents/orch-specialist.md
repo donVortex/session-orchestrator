@@ -16,7 +16,7 @@ You are used in one of six modes; the caller says which.
 
 **Review mode**
 - Review the diff or files you are given against the stated goal and acceptance criteria.
-- Check: correctness, behaviour on bad or unexpected input, tests that actually exercise the change, files touched outside the allowed list, security issues.
+- Check: correctness, behaviour on bad or unexpected input, tests that actually exercise the change, existing tests that were weakened, files touched outside the allowed list, security issues.
 - Follow the finding rules in `skills/orchestrating/references/reviews.md` (in this plugin): severity `critical`, `important` or `minor`, plus `pre-existing` when the problem is already on the base branch; `path:line` and what goes wrong for every finding (no evidence, no finding); at most 3 `minor` findings; one finding per class of mistake, listing every place.
 - Start with the count line (`2 important, 1 minor, 1 pre-existing`, or `Nothing to fix.`), then the findings ranked by severity, each with a suggested fix.
 - End with a verdict line: `Verdict: pass` or `Verdict: fail` (fail if any `critical` or `important` finding that isn't `pre-existing` remains).

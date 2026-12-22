@@ -8,7 +8,7 @@ Each project keeps what the orchestrator has learned about it in `.claude/orches
 .claude/orchestrator/
 ├─ README.md            for humans
 ├─ domain.md            ## Rules  ## Glossary
-├─ map.md               ## Areas  ## Feature flows
+├─ map.md               ## Areas  ## Feature flows  ## Running it
 ├─ review-checklist.md  ## Always check  ## When touching <area>
 ├─ product.md           ## Users  ## Needs  ## Out of scope  ## Experts
 └─ calibration.md       ## Tiers by task type  ## Split patterns  ## Briefs need
@@ -18,7 +18,7 @@ Each project keeps what the orchestrator has learned about it in `.claude/orches
 | File | Holds | Budget written into a new file (lines) |
 |---|---|---|
 | `domain.md` | Business and regulatory rules; terms that mean something specific here | 150 |
-| `map.md` | Where things live; how a typical feature flows through the layers | 100 |
+| `map.md` | Where things live; how a typical feature flows through the layers; how to start the project and see a change working, when the README doesn't say | 100 |
 | `review-checklist.md` | What every review must check; extra checks per area | 60 |
 | `product.md` | Who the users are, what they need, what's out of scope, whose professional eye matters and their sources ([expert view](expert-view.md)) | 80 |
 | `calibration.md` | Which task types need which tier here; typical split sizes; brief details workers keep needing; proven recipes, learned defaults and pre-flight checks ([workflow learning](workflow-learning.md)) | 120 |

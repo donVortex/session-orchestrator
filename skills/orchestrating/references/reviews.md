@@ -14,6 +14,7 @@ Each finding has a severity:
 
 - **`pre-existing`** is added to any finding whose problem is already on the base branch, so this change didn't introduce it. Check the base version of the file or `git blame` before tagging it. It is never the author's job to fix.
 - **Evidence:** every finding names `path:line` and what goes wrong, concretely. A finding without evidence is dropped. The same goes for what you tell the user: every check you state names its evidence from this turn (the command and its output, or the measurement); a check you didn't run is "not checked".
+- **A weakened test** is `important`: the change deletes or skips an existing test, loosens its assertion or tolerance, or re-records a snapshot, and neither the brief nor a behaviour the task was asked to change explains it. Read the test files' diff for this first: a suite that was loosened to pass proves nothing.
 - **Don't report** style points the project's linter or checklist doesn't ask for, diagnostics, or cleanup outside the change.
 - **At most 3 `minor` findings** per review (the most useful ones), unless the project's checklist sets another cap.
 - **Name the class:** when the same mistake appears in several places, one finding lists every place ("unchecked `findUser()` result: `a.ts:12`, `b.ts:40`, `c.ts:7`"), so the fix covers all of them.
