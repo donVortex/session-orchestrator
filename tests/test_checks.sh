@@ -11,7 +11,7 @@ brief=$(cat skills/orchestrating/references/brief-template.md)
 spec=$(cat agents/orch-specialist.md)
 orch=$(cat skills/orchestrating/SKILL.md)
 map=$(cat skills/orchestrating/references/knowledge-templates/map.md)
-know=$(cat skills/orchestrating/references/knowledge.md)
+know=$(cat skills/orchestrating/references/knowledge.md skills/orchestrating/references/knowledge-bootstrap.md)
 deny=$(cat skills/orchestrating/references/deny-rules.md 2>/dev/null)
 readme=$(cat README.md)
 

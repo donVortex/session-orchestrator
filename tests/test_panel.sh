@@ -8,9 +8,9 @@
 
 orch=$(cat skills/orchestrating/SKILL.md 2>/dev/null)
 panel=$(cat skills/orchestrating/references/panel.md 2>/dev/null)
-know=$(cat skills/orchestrating/references/knowledge.md 2>/dev/null)
+know=$(cat skills/orchestrating/references/knowledge.md skills/orchestrating/references/knowledge-bootstrap.md 2>/dev/null)
 tmpl=$(cat skills/orchestrating/references/knowledge-templates/product.md 2>/dev/null)
-learn=$(cat skills/orchestrating/references/workflow-learning.md 2>/dev/null)
+learn=$(cat skills/orchestrating/references/workflow-learning.md skills/orchestrating/references/workflow-learning-wrapup.md 2>/dev/null)
 rev=$(cat skills/orchestrating/references/reviews.md 2>/dev/null)
 spec=$(cat agents/orch-specialist.md 2>/dev/null)
 readme=$(cat README.md 2>/dev/null)

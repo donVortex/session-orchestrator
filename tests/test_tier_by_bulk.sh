@@ -5,10 +5,10 @@
 # evidence it lowers on.
 . "$(dirname "$0")/lib.sh"
 
-tiers=$(cat skills/orchestrating/references/model-tiers.md 2>/dev/null)
+tiers=$(cat skills/orchestrating/references/model-tiers.md skills/orchestrating/references/lite-mode.md 2>/dev/null)
 split=$(cat skills/orchestrating/references/splitting.md 2>/dev/null)
 orch=$(cat skills/orchestrating/SKILL.md 2>/dev/null)
-learn=$(cat skills/orchestrating/references/workflow-learning.md 2>/dev/null)
+learn=$(cat skills/orchestrating/references/workflow-learning.md skills/orchestrating/references/workflow-learning-wrapup.md 2>/dev/null)
 rev=$(cat skills/orchestrating/references/reviews.md 2>/dev/null)
 
 # What deep is for

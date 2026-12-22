@@ -9,7 +9,7 @@ orch=$(cat skills/orchestrating/SKILL.md 2>/dev/null)
 rev=$(cat skills/orchestrating/references/reviews.md 2>/dev/null)
 spec=$(cat agents/orch-specialist.md 2>/dev/null)
 brief=$(cat skills/orchestrating/references/brief-template.md 2>/dev/null)
-tiers=$(cat skills/orchestrating/references/model-tiers.md 2>/dev/null)
+tiers=$(cat skills/orchestrating/references/model-tiers.md skills/orchestrating/references/lite-mode.md 2>/dev/null)
 
 # When it runs and on what model
 assert_contains "$orch" "UI/UX review" "review step: UI/UX review"

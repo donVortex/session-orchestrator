@@ -7,7 +7,7 @@
 
 orch=$(cat skills/orchestrating/SKILL.md 2>/dev/null)
 desk=$(cat skills/orchestrating/references/backend-desktop.md 2>/dev/null)
-know=$(cat skills/orchestrating/references/knowledge.md 2>/dev/null)
+know=$(cat skills/orchestrating/references/knowledge.md skills/orchestrating/references/knowledge-bootstrap.md 2>/dev/null)
 readme=$(cat README.md 2>/dev/null)
 
 # Merging only when handed over explicitly

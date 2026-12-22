@@ -13,7 +13,7 @@ desk=$(cat skills/orchestrating/references/backend-desktop.md 2>/dev/null)
 ex=$(cat skills/orchestrating/references/examples.md 2>/dev/null)
 split=$(cat skills/orchestrating/references/splitting.md 2>/dev/null)
 rev=$(cat skills/orchestrating/references/reviews.md 2>/dev/null)
-learn=$(cat skills/orchestrating/references/workflow-learning.md 2>/dev/null)
+learn=$(cat skills/orchestrating/references/workflow-learning.md skills/orchestrating/references/workflow-learning-wrapup.md 2>/dev/null)
 
 # Other projects only report plugin lessons, whatever the user approves
 assert_contains "$orch" "**Report-only**" "wrap-up: report-only mode"

@@ -35,7 +35,7 @@ Before any `critical` or `important` finding sends work back, one fresh `orch-sp
 - Verify every such finding of one review in parallel, in one message, on the reviewed work's tier model, never below sonnet.
 - Only confirmed findings go back. Count the refuted ones (see [Finding outcomes](#finding-outcomes)).
 - This checks findings; it is not a second review of the change, and it looks for nothing new ([coexistence](coexistence.md#reviews)).
-- Lite mode verifies only findings on guarded work ([lite mode](model-tiers.md#lite-mode)).
+- Lite mode verifies only findings on guarded work ([lite mode](lite-mode.md#lite-mode)).
 
 ## Rounds
 
@@ -113,4 +113,4 @@ Count what happened to the `critical` and `important` findings, so the reviews c
 
 - **fixed**, **refuted** (by verification), **answered** (the author gave a reason, such as intentional or out of scope), plus the `pre-existing` and `minor` findings listed as follow-ups.
 - Workers put the counts in their report (`- Review findings:`). The orchestrator adds its own PR review's counts and logs `[event] T<n> findings: fixed <n>, refuted <n>, answered <n>, pre-existing <n>, minor <n>`.
-- At wrap-up these feed the learning ([findings to proposals](workflow-learning.md#findings-to-proposals)).
+- At wrap-up these feed the learning ([findings to proposals](workflow-learning-wrapup.md#findings-to-proposals)).

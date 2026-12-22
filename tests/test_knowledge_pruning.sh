@@ -4,8 +4,8 @@
 # unused for several runs are put to the value test (never removed for that alone).
 . "$(dirname "$0")/lib.sh"
 
-knowledge=$(cat skills/orchestrating/references/knowledge.md 2>/dev/null)
-learning=$(cat skills/orchestrating/references/workflow-learning.md 2>/dev/null)
+knowledge=$(cat skills/orchestrating/references/knowledge.md skills/orchestrating/references/knowledge-bootstrap.md 2>/dev/null)
+learning=$(cat skills/orchestrating/references/workflow-learning.md skills/orchestrating/references/workflow-learning-wrapup.md 2>/dev/null)
 orch=$(cat skills/orchestrating/SKILL.md 2>/dev/null)
 map=$(cat skills/orchestrating/references/knowledge-templates/map.md 2>/dev/null)
 readme=$(cat skills/orchestrating/references/knowledge-templates/README.md 2>/dev/null)

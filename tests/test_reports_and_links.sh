@@ -8,7 +8,7 @@ brief=$(cat skills/orchestrating/references/brief-template.md 2>/dev/null)
 orch=$(cat skills/orchestrating/SKILL.md 2>/dev/null)
 worker=$(cat skills/working/SKILL.md 2>/dev/null)
 format=$(cat skills/working/report-format.md 2>/dev/null)
-knowledge=$(cat skills/orchestrating/references/knowledge.md 2>/dev/null)
+knowledge=$(cat skills/orchestrating/references/knowledge.md skills/orchestrating/references/knowledge-bootstrap.md 2>/dev/null)
 ledger=$(cat skills/orchestrating/references/ledger.md 2>/dev/null)
 
 # P1: report path on the desktop backend

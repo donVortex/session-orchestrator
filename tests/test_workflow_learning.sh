@@ -2,7 +2,7 @@
 # Workflow-learning reference: event kinds, counts table, plan labels, headings; ledger uses the tags.
 . "$(dirname "$0")/lib.sh"
 
-ref=$(cat skills/orchestrating/references/workflow-learning.md 2>/dev/null)
+ref=$(cat skills/orchestrating/references/workflow-learning.md skills/orchestrating/references/workflow-learning-wrapup.md 2>/dev/null)
 assert_file skills/orchestrating/references/workflow-learning.md "workflow-learning.md exists"
 
 for tag in '[ask-user]' '[approval]' '[prompt]' '[start-click]' '[failed]' '[changes]' '[escalate]' '[worker-q]' '[expert]' '[event]'; do
@@ -23,7 +23,7 @@ for prefix in '[event] pre-flight:' 'following recipe:' '[event] assumed default
 done
 assert_contains "$ref" ".orchestration/counts.md" "full counts table goes to a file"
 assert_contains "$ref" "Don't propose what's already there" "dedupe rule"
-assert_contains "$(cat skills/orchestrating/references/knowledge.md)" 'except calibration'"'"'s `## Recipes`' "bootstrap keeps the workflow sections"
+assert_contains "$(cat skills/orchestrating/references/knowledge.md skills/orchestrating/references/knowledge-bootstrap.md)" 'except calibration'"'"'s `## Recipes`' "bootstrap keeps the workflow sections"
 
 assert_contains "$ref" "no attention except product decisions" "new-recipe rule allows product decisions recorded as domain rules"
 
@@ -37,7 +37,7 @@ assert_contains "$ledger" "left unanswered in the previous run" "branch question
 # Tier learning: per-subtask outcomes in reports, findings rows both ways, guardrail
 format=$(cat skills/working/report-format.md 2>/dev/null)
 tmpl=$(cat skills/orchestrating/references/knowledge-templates/calibration.md 2>/dev/null)
-tiers=$(cat skills/orchestrating/references/model-tiers.md 2>/dev/null)
+tiers=$(cat skills/orchestrating/references/model-tiers.md skills/orchestrating/references/lite-mode.md 2>/dev/null)
 assert_contains "$format" "## Subtasks" "report has a Subtasks section"
 assert_contains "$format" "| Subtask | Kind | Tier | Outcome | Review found |" "Subtasks table columns"
 assert_contains "$ref" 'Tier: <kind of subtask> in <area> is <tier>' "tier entry format"

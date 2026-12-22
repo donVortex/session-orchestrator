@@ -32,7 +32,7 @@ assert_contains "$spec" "**Expert mode**" "specialist: expert mode"
 assert_contains "$spec" "references/expert-view.md" "specialist points to expert-view.md"
 assert_contains "$spec" "six modes" "specialist: six modes"
 
-k=$(cat skills/orchestrating/references/knowledge.md 2>/dev/null)
+k=$(cat skills/orchestrating/references/knowledge.md skills/orchestrating/references/knowledge-bootstrap.md 2>/dev/null)
 p=$(cat skills/orchestrating/references/knowledge-templates/product.md 2>/dev/null)
 assert_contains "$k" "## Product knowledge" "knowledge: product section"
 assert_contains "$k" '*"Who uses this?"* and *"Whose professional eye matters most here?"*' "bootstrap: two product questions, asked separately"
@@ -45,7 +45,7 @@ assert_contains "$p" "never the data" "template: pointers, not data"
 
 orch=$(cat skills/orchestrating/SKILL.md 2>/dev/null)
 ledger=$(cat skills/orchestrating/references/ledger.md 2>/dev/null)
-tiers=$(cat skills/orchestrating/references/model-tiers.md 2>/dev/null)
+tiers=$(cat skills/orchestrating/references/model-tiers.md skills/orchestrating/references/lite-mode.md 2>/dev/null)
 assert_contains "$orch" "references/expert-view.md" "orchestrator links expert-view"
 assert_contains "$orch" "Expert view: <experts> (<why>)" "plan line: runs"
 assert_contains "$orch" 'Expert view: skipped (<why>) — say "expert view" to run it' "plan line: skipped"
@@ -102,7 +102,7 @@ assert_not_contains "$ev" "afterwards, offer" "no second offer from the expert v
 
 
 # deferred minors from the v0.7.0 review
-tiers=$(cat skills/orchestrating/references/model-tiers.md 2>/dev/null)
+tiers=$(cat skills/orchestrating/references/model-tiers.md skills/orchestrating/references/lite-mode.md 2>/dev/null)
 assert_contains "$k" 'When the user declined product knowledge, declines go into the rules file as `Decided not to:` entries' "M1: declines have a home without product knowledge"
 assert_contains "$k" "and product's \`## Out of scope\`" "M1: bootstrap keeps an empty Out of scope"
 assert_contains "$tiers" '| `orch-specialist` (expert mode) | the expert view | opus, in lite too |' "M2: expert model in the roles table"

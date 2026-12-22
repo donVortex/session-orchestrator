@@ -23,7 +23,7 @@ Canonical brief: `<$root>/.orchestration/briefs/T<n>.md`. The app may deliver `@
 - Delivery: branch | pr — branch: push the branch and open no PR ([delivery](delivery.md))
 - Tier: <fast|standard|deep> — session <model> / <effort>
 - Risk: low | normal | high — <why, in a few words> ([risk tags](reviews.md#risk-tags)); goes into the PR body with How to revert
-- Mode: full | lite — lite: no `deep` subtasks except guarded work (security, authentication, money, deleting data, migrations); one combined review per delegated piece ([lite mode](model-tiers.md#lite-mode))
+- Mode: full | lite — lite: no `deep` subtasks except guarded work (security, authentication, money, deleting data, migrations); one combined review per delegated piece ([lite mode](lite-mode.md#lite-mode))
 - Orchestrator: desktop | CLI mode
 - Report path: CLI mode: `<$root>/.orchestration/reports/T<n>.md` (absolute; `$root` as resolved in ledger.md). Desktop: `<notes>/T<n>-report.md` in the app's shared notes folder ([backend-desktop.md](backend-desktop.md#reports-and-permissions)). The report and every file it points to (screenshots, scripts, tables) go there, the files in `<notes>/T<n>/`; never in the main checkout, not even images. It is outside your worktree: if the write is refused, put the full report in your final message instead, and the orchestrator saves it.
 - Subtasks (files, tier hint, dependencies), plus any `Worker plan:` entries for these kinds and areas:

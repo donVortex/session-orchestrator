@@ -8,8 +8,8 @@
 orch=$(cat skills/orchestrating/SKILL.md 2>/dev/null)
 dm=$(cat skills/orchestrating/references/designer-mode.md 2>/dev/null)
 ledger=$(cat skills/orchestrating/references/ledger.md 2>/dev/null)
-knowledge=$(cat skills/orchestrating/references/knowledge.md 2>/dev/null)
-learning=$(cat skills/orchestrating/references/workflow-learning.md 2>/dev/null)
+knowledge=$(cat skills/orchestrating/references/knowledge.md skills/orchestrating/references/knowledge-bootstrap.md 2>/dev/null)
+learning=$(cat skills/orchestrating/references/workflow-learning.md skills/orchestrating/references/workflow-learning-wrapup.md 2>/dev/null)
 readme=$(cat README.md 2>/dev/null)
 
 # The switch

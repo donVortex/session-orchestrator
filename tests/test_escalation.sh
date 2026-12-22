@@ -3,7 +3,7 @@
 # and the CLI resume that can switch models.
 . "$(dirname "$0")/lib.sh"
 
-t=$(cat skills/orchestrating/references/model-tiers.md 2>/dev/null)
+t=$(cat skills/orchestrating/references/model-tiers.md skills/orchestrating/references/lite-mode.md 2>/dev/null)
 orch=$(cat skills/orchestrating/SKILL.md 2>/dev/null)
 cli=$(cat skills/orchestrating/references/backend-cli.md 2>/dev/null)
 d=$(cat skills/orchestrating/references/backend-desktop.md 2>/dev/null)

@@ -38,14 +38,14 @@ assert_contains "$ps" "description: Use when" "project-rules skill description s
 assert_contains "$ps" ".claude/orchestrator/domain.md" "project-rules skill points to domain.md"
 assert_contains "$ps" "review checklist" "project-rules skill points to the review checklist"
 awk '/<!--/{c=1} !c{print} /-->/{c=0}' "$T/project-rules-skill.md" 2>/dev/null | grep -q '^- \*\*' && fail "project-rules skill copies no rule entries"
-assert_contains "$(cat skills/orchestrating/references/knowledge.md)" "project skill: declined" "knowledge.md remembers a declined project skill"
+assert_contains "$(cat skills/orchestrating/references/knowledge.md skills/orchestrating/references/knowledge-bootstrap.md)" "project skill: declined" "knowledge.md remembers a declined project skill"
 
 # identifiers mean record IDs, not code names
 assert_contains "$readme" "record identifiers" "README says record identifiers"
 assert_contains "$readme" "code names" "README says code names are fine"
 
 # knowledge PR lookup is exact, and several open PRs are handled
-knowledge=$(cat skills/orchestrating/references/knowledge.md 2>/dev/null)
+knowledge=$(cat skills/orchestrating/references/knowledge.md skills/orchestrating/references/knowledge-bootstrap.md 2>/dev/null)
 filter='startswith("orch/knowledge-")'
 assert_contains "$knowledge" "$filter" "knowledge.md filters PR branches by exact prefix"
 assert_contains "$(cat skills/orchestrating/SKILL.md 2>/dev/null)" "$filter" "SKILL.md filters PR branches by exact prefix"
@@ -62,9 +62,9 @@ assert_contains "$(cat skills/working/report-format.md 2>/dev/null)" '| `domain`
 assert_contains "$(cat skills/working/SKILL.md 2>/dev/null)" "Review checklist" "worker skill passes the review checklist to reviews"
 
 # the layout table gives new calibration files a 120-line budget
-assert_contains "$(grep '^| `calibration.md`' skills/orchestrating/references/knowledge.md 2>/dev/null)" "| 120 |" "knowledge.md: calibration budget 120"
+assert_contains "$(grep '^| `calibration.md`' skills/orchestrating/references/knowledge-bootstrap.md 2>/dev/null)" "| 120 |" "knowledge.md: calibration budget 120"
 
 # the layout table gives new product files an 80-line budget
-assert_contains "$(grep '^| `product.md`' skills/orchestrating/references/knowledge.md 2>/dev/null)" "| 80 |" "knowledge.md: product budget 80"
+assert_contains "$(grep '^| `product.md`' skills/orchestrating/references/knowledge-bootstrap.md 2>/dev/null)" "| 80 |" "knowledge.md: product budget 80"
 
 finish
