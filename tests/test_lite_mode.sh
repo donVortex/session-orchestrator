@@ -2,12 +2,12 @@
 # Lite mode: a user-chosen, faster and cheaper way to run a project or a run.
 . "$(dirname "$0")/lib.sh"
 
-tiers=$(cat skills/orchestrating/references/model-tiers.md 2>/dev/null)
+tiers=$(cat skills/orchestrating/references/model-tiers.md skills/orchestrating/references/lite-mode.md 2>/dev/null)
 orch=$(cat skills/orchestrating/SKILL.md 2>/dev/null)
 worker=$(cat skills/working/SKILL.md 2>/dev/null)
 brief=$(cat skills/orchestrating/references/brief-template.md 2>/dev/null)
 ledger=$(cat skills/orchestrating/references/ledger.md 2>/dev/null)
-learning=$(cat skills/orchestrating/references/workflow-learning.md 2>/dev/null)
+learning=$(cat skills/orchestrating/references/workflow-learning.md skills/orchestrating/references/workflow-learning-wrapup.md 2>/dev/null)
 calib=$(cat skills/orchestrating/references/knowledge-templates/calibration.md 2>/dev/null)
 cmd=$(cat commands/orchestrate.md 2>/dev/null)
 
@@ -30,7 +30,7 @@ assert_contains "$tiers" "Escalation is unchanged" "lite keeps escalation"
 assert_contains "$tiers" "Lite never skips" "lite: what stays"
 
 # Wired into the flow
-assert_contains "$orch" "references/model-tiers.md#lite-mode" "orchestrating links lite mode"
+assert_contains "$orch" "references/lite-mode.md#lite-mode" "orchestrating links lite mode"
 assert_contains "$orch" 'Mode: <lite|full> (<source>)' "approval gate shows the mode"
 assert_contains "$orch" 'say "full" to switch' "plan says how to leave lite"
 assert_contains "$brief" "- Mode: full | lite" "brief carries the mode"

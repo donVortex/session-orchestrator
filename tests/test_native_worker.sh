@@ -37,7 +37,7 @@ assert_contains "$orch" "the Work line" "orchestrator reads the Work line"
 assert_contains "$orch" "total_cost_usd" "orchestrator: CLI cost from the result JSON"
 assert_contains "$ledger" "[event] T<n> work: native, <k> subagents, context <p>%, compacted <yes|no>" "ledger: work line"
 
-wl=$(cat skills/orchestrating/references/workflow-learning.md 2>/dev/null)
+wl=$(cat skills/orchestrating/references/workflow-learning.md skills/orchestrating/references/workflow-learning-wrapup.md 2>/dev/null)
 cal=$(cat skills/orchestrating/references/knowledge-templates/calibration.md 2>/dev/null)
 brief=$(cat skills/orchestrating/references/brief-template.md 2>/dev/null)
 assert_contains "$wl" "Native vs before (per task): PR findings <a> → <b>" "learning: comparison line"
@@ -47,7 +47,7 @@ assert_contains "$cal" "Worker plan:" "calibration template: Worker plan example
 assert_contains "$brief" "Worker plan:" "brief carries Worker plan hints"
 assert_contains "$orch" "comparison line" "wrap-up shows the comparison"
 
-tiers=$(cat skills/orchestrating/references/model-tiers.md 2>/dev/null)
+tiers=$(cat skills/orchestrating/references/model-tiers.md skills/orchestrating/references/lite-mode.md 2>/dev/null)
 for f in skills/orchestrating/SKILL.md skills/orchestrating/references/*.md skills/orchestrating/references/knowledge-templates/*.md skills/working/*.md; do
   assert_not_contains "$(cat "$f")" "small-task path" "no small-task path left in $f"
 done

@@ -25,7 +25,7 @@ scout_tools=$(field agents/orch-scout.md tools)
 assert_not_contains "$scout_tools" "Edit" "orch-scout is read-only (no Edit)"
 assert_not_contains "$scout_tools" "Write" "orch-scout is read-only (no Write)"
 
-tiers=$(cat skills/orchestrating/references/model-tiers.md 2>/dev/null)
+tiers=$(cat skills/orchestrating/references/model-tiers.md skills/orchestrating/references/lite-mode.md 2>/dev/null)
 assert_contains "$tiers" '| `fast` | sonnet for edits; haiku for read-only work | sonnet / low |' "fast tier row: haiku only reads"
 assert_contains "$tiers" '| `standard` | sonnet | sonnet / medium |' "standard tier row"
 assert_contains "$tiers" '| `deep` | opus | opus / medium for design and cross-cutting changes; opus / high for bugs with an unknown cause, security and guarded work |' "deep tier row: effort by kind of work"

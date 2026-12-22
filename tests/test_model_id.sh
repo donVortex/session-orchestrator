@@ -46,7 +46,7 @@ assert_eq 2 "$code" "no family: exit 2"
 
 # The skill uses it
 desk=$(cat skills/orchestrating/references/backend-desktop.md)
-tiers=$(cat skills/orchestrating/references/model-tiers.md)
+tiers=$(cat skills/orchestrating/references/model-tiers.md skills/orchestrating/references/lite-mode.md)
 assert_contains "$desk" 'scripts/model-id.sh <family>' "desktop: resolves the id with the script"
 assert_contains "$desk" "never write one from memory" "desktop: no remembered ids"
 assert_contains "$tiers" "[full model id](backend-desktop.md#model-ids)" "re-tier: same rule"

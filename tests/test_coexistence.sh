@@ -45,7 +45,7 @@ assert_contains "$work" "review skill" "working: reviewer uses the named review 
 assert_contains "$work" "in the same pass" "working: one pass with the checklist"
 
 # learning which skills help, per project
-rf=$(cat skills/working/report-format.md); wl=$(cat skills/orchestrating/references/workflow-learning.md)
+rf=$(cat skills/working/report-format.md); wl=$(cat skills/orchestrating/references/workflow-learning.md skills/orchestrating/references/workflow-learning-wrapup.md)
 assert_contains "$rf" "skills that helped, got in the way, or were missing" "report format: tooling covers skills"
 assert_contains "$wl" "[event] skills: overlap" "workflow-learning: skills event listed"
 assert_contains "$wl" "Skill: use <skill> for" "workflow-learning: helped → Skill entry"

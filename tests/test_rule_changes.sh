@@ -4,10 +4,10 @@
 # and entries naming paths or functions that no longer exist are flagged as stale.
 . "$(dirname "$0")/lib.sh"
 
-knowledge=$(cat skills/orchestrating/references/knowledge.md 2>/dev/null)
+knowledge=$(cat skills/orchestrating/references/knowledge.md skills/orchestrating/references/knowledge-bootstrap.md 2>/dev/null)
 orch=$(cat skills/orchestrating/SKILL.md 2>/dev/null)
 brief=$(cat skills/orchestrating/references/brief-template.md 2>/dev/null)
-learning=$(cat skills/orchestrating/references/workflow-learning.md 2>/dev/null)
+learning=$(cat skills/orchestrating/references/workflow-learning.md skills/orchestrating/references/workflow-learning-wrapup.md 2>/dev/null)
 
 # Rule changes
 assert_contains "$knowledge" "## Rule changes" "knowledge: rule changes section"

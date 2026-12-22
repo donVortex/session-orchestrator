@@ -2,38 +2,15 @@
 
 Each project keeps what the orchestrator has learned about it in `.claude/orchestrator/`, committed to the repo and shared by the whole team. You read it on every run, use it to plan, brief and review, and propose changes to it at every wrap-up. It is the project's expertise; the plugin stays generic.
 
-## Layout a new bootstrap creates
-
-```
-.claude/orchestrator/
-├─ README.md            for humans
-├─ domain.md            ## Rules  ## Glossary
-├─ map.md               ## Areas  ## Feature flows  ## Running it
-├─ review-checklist.md  ## Always check  ## When touching <area>
-├─ product.md           ## Users  ## Needs  ## Out of scope  ## Experts
-└─ calibration.md       ## Tiers by task type  ## Split patterns  ## Briefs need
-                        ## Recipes  ## Learned defaults  ## Skills  ## Pre-flight
-```
-
-| File | Holds | Budget written into a new file (lines) |
-|---|---|---|
-| `domain.md` | Business and regulatory rules; terms that mean something specific here | 150 |
-| `map.md` | Where things live; how a typical feature flows through the layers; how to start the project and see a change working, when the README doesn't say | 100 |
-| `review-checklist.md` | What every review must check; extra checks per area | 60 |
-| `product.md` | Who the users are, what they need, what's out of scope, whose professional eye matters and their sources ([expert view](expert-view.md)) | 80 |
-| `calibration.md` | Which task types need which tier here; typical split sizes; brief details workers keep needing; proven recipes, learned defaults and pre-flight checks ([workflow learning](workflow-learning.md)) | 120 |
-
-A new file's first line states its budget: `<!-- budget: N lines -->`. Starter files are in [knowledge-templates/](knowledge-templates/README.md): [domain.md](knowledge-templates/domain.md), [map.md](knowledge-templates/map.md), [review-checklist.md](knowledge-templates/review-checklist.md), [calibration.md](knowledge-templates/calibration.md), [product.md](knowledge-templates/product.md).
-
 ## The project owns it
 
 The knowledge belongs to the project, not to the plugin. Plugin updates never change it. Once the folder exists, its own files are the layout:
 
 - **Read every file in the folder** (except `designer.md`, which only [designer mode](designer-mode.md#who-owns-what) reads), whatever its name, headings or extra files. Map each to the purpose it serves (rules, map, checklist, product, calibration) by its content, not its name.
-- **A file's budget is the one in its own first line.** A file without a budget header has no budget: never apply the table's numbers to it, and never trim it for length.
+- **A file's budget is the one in its own first line.** A file without a budget header has no budget: never apply the plugin's default budgets to it, and never trim it for length.
 - **Add entries to the existing file whose purpose fits**, under its existing headings. If no file fits, say so and ask the user whether to add one. Never create a template file in an existing folder on your own.
 - **Never migrate.** Don't rename, reformat, restructure, re-template or add budget headers to existing knowledge, and don't propose it, even if the plugin's templates have changed. A layout change happens only when the user asks for it.
-- **Bootstrap only when no folder exists anywhere** — not on the base branch, and not in an open knowledge PR (see Bootstrap).
+- **Bootstrap only when no folder exists anywhere** — not on the base branch, and not in an open knowledge PR ([bootstrap](knowledge-bootstrap.md#bootstrap)).
 - **Changes only through the knowledge diff**, approved by the user, for content the retros justify or a contradiction flagged at intake.
 
 ## Entry format
@@ -117,37 +94,6 @@ A new worktree has no installed dependencies (`node_modules`, a virtualenv). Lin
 - never run an install in that worktree (`npm install`, or a script that installs, such as a lint command that adds its own tool): it writes through the link into the main checkout's dependencies;
 - remove the link itself before removing the worktree: `cmd //c rmdir "<dir>\node_modules"` for a Windows junction, `rm "<dir>/node_modules"` for a symlink, then `git worktree remove "<dir>"`. Never use `git worktree remove --force` (it leaves the folder behind), and never `rm -r` the link or the worktree folder: a recursive delete can follow the link into the main checkout.
 
-## Bootstrap
-
-Only at the intake of a **fresh** orchestration (never on resume), and only when the base branch has no `.claude/orchestrator/`. It needs no goal: when the user starts the orchestrator without one, bootstrap first and ask for the goal after the drafts are approved. First check for an open knowledge PR:
-
-```bash
-gh pr list --state open --search "head:orch/knowledge-" --json number,headRefName,createdAt \
-  --jq '[.[] | select(.headRefName | startswith("orch/knowledge-"))] | sort_by(.createdAt) | reverse'
-```
-
-GitHub's `head:` search can match more loosely than the prefix; the `--jq` filter keeps only branches that really start with `orch/knowledge-`, newest first.
-
-- **One is open** (from an earlier bootstrap or wrap-up): don't bootstrap. Read its branch's files (see Reading from the base branch), use them for this run, tell the user the PR is still awaiting merge, and quote the checklist items into briefs (workers' worktrees won't have the file).
-- **More than one is open:** treat the newest as the knowledge PR (as above), and list the others to the user, suggesting they merge or close them. Never open another knowledge PR while any is open.
-- **None is open:** bootstrap.
-
-1. **Scan.** In one message, start parallel `orch-scout` subagents to read the README, `docs/`, `CLAUDE.md`, the folder structure, the test layout and the last 50 commits. Ask each for draft entries with `path:line` sources, only what the code doesn't already show ([content rules](#content-rules)), and also for the project's **raw material** (research notes, data exports, fixtures, analytics docs) as pointers for the product knowledge.
-2. **Interview.** Ask the user at most **5** questions, **one at a time** — each one thing to answer, never a bundle of sub-questions. Two of them are always the product questions, asked separately: *"Who uses this?"* and *"Whose professional eye matters most here?"* Pick the rest from: rules that aren't written down; risky or regulated areas; terms with a specific meaning here; what reviewers must always check; work that has gone wrong before.
-3. **Draft.** Fill `README.md` and the five files from the templates (`product.md` from the product answers and the scouts' raw material), applying the content rules. Remove a template heading that ends up with no entries (e.g. an unused `## When touching <area>`), except calibration's `## Recipes`, `## Learned defaults` and `## Pre-flight`, and product's `## Out of scope`, which stay for workflow learning to fill. Also offer the [project-rules skill](#the-project-rules-skill) as part of the same PR; the user may decline it.
-4. **Approve.** Show the drafts and ask the user to approve or edit them. Write nothing to the repo before they do.
-5. **PR.** The worktree sits outside your working directories: if the user hasn't run `/add-dir <$root>-wt` yet, ask them to now. Then:
-   ```bash
-   git worktree add -b orch/knowledge-bootstrap "$root-wt/knowledge-bootstrap" origin/<base>
-   ```
-   Write the approved content into `.claude/orchestrator/` there, commit, push, and open the PR with its body in `$root/.orchestration/knowledge-pr.md` (`gh pr create --body-file`). Remove the worktree afterwards. If the branch name is taken (an earlier bootstrap PR was closed), use `orch/knowledge-bootstrap-<YYYY-MM-DD>`.
-   In branch mode, approving the drafts puts them on the base branch: ask with `approve to put them on <base>`, then write them in a detached worktree from `origin/<base>`, commit, and `git push origin HEAD:<base>` (a plain push; if the base moved, fetch, rebase that one commit and push again). No branch and no PR, so step 6 doesn't wait ([delivery](delivery.md)).
-6. **Continue.** Feature work waits until that PR is merged, unless the user says to use the approved draft now. Then work from the draft, mention the open PR in every brief's Project rules field, and quote the checklist items into briefs.
-
-`$root` is the main checkout, resolved as in [ledger.md](ledger.md#setup-once-per-repo).
-
-If the user declines the bootstrap, run without knowledge for this orchestration. At the next fresh orchestration, ask once, in one line, whether to bootstrap now; don't start the interview unless they say yes.
-
 ## Using it
 
 | Step | Use |
@@ -166,17 +112,9 @@ Who the users are, what they need, what was decided against, and whose professio
 - **At wrap-up,** the knowledge diff carries: adopted expert recommendations that are product decisions (a hard rule goes to the rules file instead); declined ones, as Out of scope entries; needs that turned out different (an edit of the entry, as with [rule changes](#rule-changes)); new raw material found this run, as pointers. When the user declined product knowledge, declines go into the rules file as `Decided not to:` entries (a product decision is a rule there), with no new file and no new offer.
 - **Content rules apply in full:** pointers to raw material, never the data; interview findings summarised without names; no personal or health records.
 
-## The project-rules skill
-
-Only the orchestrator reads `.claude/orchestrator/`. Sessions that don't orchestrate — quick fixes, questions, a teammate without the plugin — would not know the project's rules. A small project skill fixes that: `.claude/skills/project-rules/SKILL.md`, from [this template](knowledge-templates/project-rules-skill.md). Claude Code loads it whenever code in the repo is changed, with or without the plugin. It only **points** to `domain.md` and the review checklist; it never copies rules, so it can't drift.
-
-- **When to offer it:** in the bootstrap PR, and at a wrap-up when the project has knowledge but no `.claude/skills/project-rules/` — unless this or an archived ledger records `[event] project skill: declined`.
-- **How:** as one more file in the knowledge diff, clearly optional. If the user declines, log `[event] project skill: declined` and never offer it again.
-- **Ownership:** once added, it belongs to the project like the knowledge: never rewritten or reformatted by plugin updates; the team may edit or delete it.
-
 ## Knowledge diff at wrap-up
 
-1. Group the retros by tag; `[domain]` points are knowledge candidates, and so are repeated `[brief]`, `[split]` and `[tier]` patterns, plus contradictions recorded at intake, plus the `rule change` and `stale entry` events, plus the `[expert]` lines (each decline becomes an Out of scope entry, taken from the saved view in `.orchestration/expert/`) and the open checks, plus the workflow findings from the [counts](workflow-learning.md#findings-to-proposals) (recipes, learned defaults, pre-flight checks), plus the [project-rules skill](#the-project-rules-skill) if it's missing and was never declined, plus the pruning candidates ([pruning](#pruning)).
+1. Group the retros by tag; `[domain]` points are knowledge candidates, and so are repeated `[brief]`, `[split]` and `[tier]` patterns, plus contradictions recorded at intake, plus the `rule change` and `stale entry` events, plus the `[expert]` lines (each decline becomes an Out of scope entry, taken from the saved view in `.orchestration/expert/`) and the open checks, plus the workflow findings from the [counts](workflow-learning-wrapup.md#findings-to-proposals) (recipes, learned defaults, pre-flight checks), plus the [project-rules skill](knowledge-bootstrap.md#the-project-rules-skill) if it's missing and was never declined, plus the pruning candidates ([pruning](#pruning)).
 2. Find an open knowledge PR (same `gh pr list` as in Bootstrap). If one is open, read its branch's files: you will draft against them, not against the base branch. If more than one is open, use the newest and list the others to the user, suggesting they merge or close them.
 3. Draft the **knowledge diff**: additions, edits and removals, each in the existing file whose purpose fits (see The project owns it), with its source and a one-line reason. A changed rule, an entry this run made untrue and a stale entry are edits of the existing entry, shown as old → new, never a second entry ([rule changes](#rule-changes)). Apply the content rules. For files with a budget header, show the line count against it.
 4. Ask the user to approve or edit the diff. Change nothing before they do.

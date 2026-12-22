@@ -8,7 +8,7 @@
 orch=$(cat skills/orchestrating/SKILL.md 2>/dev/null)
 ex=$(cat skills/orchestrating/references/examples.md 2>/dev/null)
 brief=$(cat skills/orchestrating/references/brief-template.md 2>/dev/null)
-learning=$(cat skills/orchestrating/references/workflow-learning.md 2>/dev/null)
+learning=$(cat skills/orchestrating/references/workflow-learning.md skills/orchestrating/references/workflow-learning-wrapup.md 2>/dev/null)
 
 # Intake asks it, optionally, and only when it fits
 assert_contains "$orch" "**What good looks like**" "intake: examples step"

@@ -12,7 +12,7 @@ The decision is always shown in the plan header, next to the Mode line:
 
 - `Expert view: <experts> (<why>)` — e.g. `Expert view: strength coach, physio (goal changes workout plans)`
 - `Expert view: skipped (<why>) — say "expert view" to run it`
-- `Expert view: off in lite — say "expert view" to run it` (in [lite mode](model-tiers.md#lite-mode) it runs only on request)
+- `Expert view: off in lite — say "expert view" to run it` (in [lite mode](lite-mode.md#lite-mode) it runs only on request)
 
 ## On request
 

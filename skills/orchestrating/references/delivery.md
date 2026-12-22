@@ -27,7 +27,7 @@ The rest of this skill is written for PRs. In branch mode, read it like this:
 | a PR link for the user | the compare link `https://github.com/<owner>/<repo>/compare/<base>...orch/T<n>` |
 | ask the user to merge the PRs | ask to merge the batch, then merge it yourself ([below](#merging-a-batch)) |
 | the parallel-batch check | the merge itself runs it |
-| a knowledge PR | a commit on the base branch, pushed when the user approves the knowledge ([knowledge](knowledge.md#bootstrap)) |
+| a knowledge PR | a commit on the base branch, pushed when the user approves the knowledge ([knowledge](knowledge-bootstrap.md#bootstrap)) |
 
 Everything else stays: reviews, verify, rounds, risk tags, the UI/UX review, status titles (🔀 means waiting for the user's "merge").
 
